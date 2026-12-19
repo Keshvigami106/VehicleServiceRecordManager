@@ -17,7 +17,7 @@ app.use(cors({
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 }));
-
+app.use(express.json());
 app.get("/", (_req, res) => {
   res.json({ message: "Vehicle Service Manager API is running" });
 });
