@@ -7,10 +7,16 @@ import serviceRoutes from "./routes/serviceRoutes.js";
 dotenv.config();
 const app = express();
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://vehicle-service-record-manager.vercel.app"
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:5173"
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
 }));
-app.use(express.json());
 
 app.get("/", (_req, res) => {
   res.json({ message: "Vehicle Service Manager API is running" });
